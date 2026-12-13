@@ -303,13 +303,27 @@ export async function getAllProviderPaths() {
   const { createClient: createPlainClient } = await import("@supabase/supabase-js");
   const supabase = createPlainClient(url, anonKey);
 
-  const [{ data: providers }, { data: states }, { data: categories }] = await Promise.all([
-    supabase.from("providers").select("slug, state_id, category_id"),
+  // Supabase returns at most 1,000 rows per request, so page through all
+  // providers; otherwise the sitemap only ever lists the first 1,000.
+  const PAGE_SIZE = 1000;
+  const providers: any[] = [];
+  for (let from = 0; ; from += PAGE_SIZE) {
+    const { data, error } = await supabase
+      .from("providers")
+      .select("slug, state_id, category_id")
+      .order("id", { ascending: true })
+      .range(from, from + PAGE_SIZE - 1);
+    if (error || !data) break;
+    providers.push(...data);
+    if (data.length < PAGE_SIZE) break;
+  }
+
+  const [{ data: states }, { data: categories }] = await Promise.all([
     supabase.from("states").select("id, slug"),
     supabase.from("categories").select("id, slug"),
   ]);
 
-  if (!providers) return [];
+  if (providers.length === 0) return [];
 
   const statesById = new Map((states ?? []).map((s: any) => [s.id, s]));
   const categoriesById = new Map((categories ?? []).map((c: any) => [c.id, c]));

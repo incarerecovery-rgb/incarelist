@@ -14,7 +14,7 @@ export default function TermsPage() {
         <h1 className="font-display text-3xl font-medium text-ink mb-2">
           Terms of Use
         </h1>
-        <p className="text-sm text-ink/50 mb-10">Last updated: July 2026</p>
+        <p className="text-sm text-ink/50 mb-10">Last updated: December 2026</p>
 
         <div className="space-y-8 text-ink/80 leading-relaxed">
           <section>
@@ -28,10 +28,9 @@ export default function TermsPage() {
           <section>
             <h2 className="font-display text-xl font-medium text-ink mb-3">What InCareList is</h2>
             <p>
-              InCareList is a nationwide directory of behavioral health and
-              care providers — including therapists, treatment centers,
-              senior living communities, and home care agencies — across the
-              United States. We are not a treatment provider, a medical
+              InCareList is a directory of behavioral health and care
+              providers in California — including therapists, treatment
+              centers, senior living communities, and home care agencies. We are not a treatment provider, a medical
               professional, or an emergency service.
             </p>
             <p className="mt-3">
@@ -41,6 +40,33 @@ export default function TermsPage() {
               other compensation that depends on which provider you contact
               or choose.</strong> There is no obligation to contact, use, or
               enter treatment with any provider listed here.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="font-display text-xl font-medium text-ink mb-3">Where listing information comes from</h2>
+            <p>
+              Listings that a provider has not claimed are built from public
+              records published by government agencies, including the
+              California Department of Health Care Services (DHCS) and the
+              federal Substance Abuse and Mental Health Services
+              Administration (SAMHSA). We show that information as the agency
+              published it. We do not add phone numbers, emails, or other
+              contact details of our own to unclaimed listings.
+            </p>
+            <p className="mt-3">
+              Public records can be out of date or wrong. If a listing shows
+              your personal phone number, an old address, or anything else
+              that is incorrect, contact us through our{" "}
+              <Link href="/contact" className="text-navy-600 font-semibold hover:text-navy-700">
+                contact page
+              </Link>{" "}
+              and tell us which listing and which detail. We will correct or
+              remove that detail, usually within a few business days, and
+              confirm by email. Because the agency's record may still show the
+              old detail, you may also want to ask the agency to update it.
+              Once a provider claims a listing, the provider manages its
+              details.
             </p>
           </section>
 

@@ -14,7 +14,7 @@ export default function PrivacyPage() {
         <h1 className="font-display text-3xl font-medium text-ink mb-2">
           Privacy Policy
         </h1>
-        <p className="text-sm text-ink/50 mb-10">Last updated: July 2026</p>
+        <p className="text-sm text-ink/50 mb-10">Last updated: December 2026</p>
 
         <div className="prose-content space-y-8 text-ink/80 leading-relaxed">
           <section>
@@ -102,6 +102,26 @@ export default function PrivacyPage() {
               personal information by contacting us (see below). If you
               submitted a claim or listing and want it removed or corrected,
               you can also reach out directly.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="font-display text-xl font-medium text-ink mb-3">Provider listings from public records</h2>
+            <p>
+              Unclaimed provider listings come from public records published
+              by government agencies, such as the California Department of
+              Health Care Services (DHCS) and SAMHSA. Sometimes those records
+              include a personal phone number or other detail that belongs to
+              a person rather than a business. We don't add contact details
+              to these listings ourselves.
+            </p>
+            <p className="mt-3">
+              If a listing shows your personal information, contact us and
+              name the listing and the detail. We'll remove or correct it,
+              usually within a few business days, without asking for anything
+              beyond what we need to find the listing, and we'll confirm by
+              email once it's done. We won't put a replacement number on the
+              listing unless the provider asks us to.
             </p>
           </section>
 

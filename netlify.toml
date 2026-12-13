@@ -1,0 +1,7 @@
+# Send anyone (and Google) who lands on the Netlify address to the real
+# domain, so the site isn't indexed twice under two addresses.
+[[redirects]]
+  from = "https://incarelist.netlify.app/*"
+  to = "https://incarelist.com/:splat"
+  status = 301
+  force = true

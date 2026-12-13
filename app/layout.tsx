@@ -22,12 +22,16 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  // Without this, Next.js builds every canonical URL on localhost:3000
+  // when the site is not hosted on Vercel, which tells Google to ignore
+  // the real pages.
+  metadataBase: new URL("https://incarelist.com"),
   title: {
     default: "InCareList — Find Trusted Behavioral Health & Care Providers",
     template: "%s | InCareList",
   },
   description:
-    "A nationwide directory of therapists, psychiatrists, treatment centers, senior living communities, and care providers across the United States.",
+    "A California directory of therapists, psychiatrists, treatment centers, senior living communities, and care providers.",
 };
 
 export default function RootLayout({

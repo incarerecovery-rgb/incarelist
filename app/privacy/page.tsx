@@ -126,6 +126,19 @@ export default function PrivacyPage() {
           </section>
 
           <section>
+            <h2 className="font-display text-xl font-medium text-ink mb-3">Ready to Work profiles</h2>
+            <p>
+              If you create a Ready to Work profile, we show only your first
+              name, last initial, the kind of work you do, your county, and the
+              experience details you choose to add. Your email address is never
+              shown; employers message you through the site, and your address
+              is shared only if you reply. These profiles are kept out of search
+              engines, hide automatically after 90 days, and you can hide or
+              delete yours at any time.
+            </p>
+          </section>
+
+          <section>
             <h2 className="font-display text-xl font-medium text-ink mb-3">Your privacy rights</h2>
             <p className="mb-3">
               Depending on where you live, you may have rights under state

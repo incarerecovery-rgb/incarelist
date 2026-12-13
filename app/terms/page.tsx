@@ -144,6 +144,14 @@ export default function TermsPage() {
               success fee on any hire, sale, or lease. We may remove any post
               at any time, including posts that look like spam or a scam.
             </p>
+            <p className="mt-3">
+              Ready to Work profiles are created by job seekers themselves. We
+              don't verify licenses, certifications, or backgrounds; employers
+              must do their own checks before hiring. Employers may contact job
+              seekers only about real job openings, and never ask them to pay
+              money or share bank details. We may remove any profile or block
+              any account that misuses this feature.
+            </p>
           </section>
 
           <section>

@@ -191,7 +191,7 @@ export async function renewListing(id: string, currentExpiresAt: string) {
   const start = Math.max(Date.now(), new Date(currentExpiresAt).getTime());
   const cap = Date.now() + 60 * 86_400_000;
   const expires = Math.min(start + POST_DAYS * 86_400_000, cap);
-  await ownerUpdate(id, { status: "active", expires_at: new Date(expires).toISOString() });
+  await ownerUpdate(id, { status: "active", expires_at: new Date(expires).toISOString(), reminder_sent_at: null });
 }
 
 export async function removeListing(id: string) {

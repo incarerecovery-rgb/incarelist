@@ -2,11 +2,17 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { isAdminEmail } from "@/lib/supabase/admin";
-import { ShieldCheck, PlusCircle, Star, Briefcase } from "lucide-react";
+import { ShieldCheck, PlusCircle, Star, Briefcase, PencilLine, UserRound } from "lucide-react";
 
 export const metadata = { title: "Admin" };
 
 const SECTIONS = [
+  {
+    title: "Edit any listing",
+    description: "Fix, remove, or lock a detail on any directory listing, or hide it. For correction and removal requests.",
+    href: "/admin/directory",
+    icon: PencilLine,
+  },
   {
     title: "Profile claims",
     description: "Review and approve claims on existing provider profiles.",
@@ -30,6 +36,12 @@ const SECTIONS = [
     description: "See every job, for-sale, and for-lease post. Block spam or scams.",
     href: "/admin/listings",
     icon: Briefcase,
+  },
+  {
+    title: "Ready to Work profiles",
+    description: "See caregiver and staff profiles. Block fake or inappropriate ones.",
+    href: "/admin/workers",
+    icon: UserRound,
   },
 ];
 

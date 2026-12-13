@@ -175,3 +175,36 @@ export async function sendListingMessage({
     return { ok: false, message: "Something went wrong sending your message. Please try again." };
   }
 }
+
+// Plain transactional email (expiry reminders, worker contact). Returns
+// true when Resend accepted it. Silently returns false if Resend isn't set up.
+export async function sendPlainEmail({
+  to,
+  subject,
+  text,
+  replyTo,
+}: {
+  to: string;
+  subject: string;
+  text: string;
+  replyTo?: string;
+}): Promise<boolean> {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return false;
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: process.env.NOTIFICATIONS_FROM_EMAIL || "InCareList <onboarding@resend.dev>",
+        to: [to],
+        ...(replyTo ? { reply_to: replyTo } : {}),
+        subject,
+        text,
+      }),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}

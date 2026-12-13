@@ -48,9 +48,12 @@ export default async function MyListingsPage() {
           <h1 className="font-display text-3xl font-semibold text-ink">My Listings</h1>
           <p className="mt-1 text-sm text-ink/60">Replies come to {user.email}.</p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <Link href="/dashboard" className="inline-flex items-center rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink hover:border-navy-300">
             Provider profiles
+          </Link>
+          <Link href="/ready-to-work" className="inline-flex items-center rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink hover:border-navy-300">
+            Ready to Work profile
           </Link>
           <Link href="/post" className="inline-flex items-center rounded-full bg-orange-500 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-600">
             + New post

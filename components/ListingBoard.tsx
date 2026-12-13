@@ -19,6 +19,7 @@ export default function ListingBoard({
   county,
   secondFilter,
   emptyText,
+  sideLinks = [],
 }: {
   eyebrow: string;
   title: string;
@@ -29,6 +30,7 @@ export default function ListingBoard({
   county?: string;
   secondFilter: { name: string; label: string; value?: string; options: { value: string; label: string }[] };
   emptyText: string;
+  sideLinks?: { href: string; label: string }[];
 }) {
   return (
     <div className="container-page py-16">
@@ -38,13 +40,20 @@ export default function ListingBoard({
           <h1 className="font-display text-3xl sm:text-4xl font-semibold text-ink mb-2">{title}</h1>
           <p className="text-ink/70">{intro}</p>
         </div>
-        <Link
-          href={postHref}
-          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-orange-500 px-5 py-3 text-sm font-semibold text-white hover:bg-orange-600"
-        >
-          <Plus className="h-4 w-4" aria-hidden="true" />
-          {postLabel}
-        </Link>
+        <div className="flex shrink-0 flex-col gap-2 text-sm sm:items-end">
+          <Link
+            href={postHref}
+            className="inline-flex items-center gap-2 rounded-full bg-orange-500 px-5 py-3 font-semibold text-white hover:bg-orange-600"
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            {postLabel}
+          </Link>
+          {sideLinks.map((l) => (
+            <Link key={l.href} href={l.href} className="font-semibold text-navy-600 hover:text-navy-700">
+              {l.label} →
+            </Link>
+          ))}
+        </div>
       </div>
 
       <form method="get" className="mb-8 grid gap-3 rounded-2xl bg-navy-50/60 p-3 ring-1 ring-navy-100 sm:grid-cols-[1fr_1fr_auto]">

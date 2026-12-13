@@ -14,6 +14,8 @@ const columns = [
     title: "Providers",
     links: [
       { label: "Post a Job", href: "/post/job" },
+      { label: "Browse Staff Ready to Work", href: "/workers" },
+      { label: "Looking for Work? Get Found", href: "/ready-to-work" },
       { label: "Sell or Lease a Facility", href: "/post" },
       { label: "My Listings", href: "/my-listings" },
       { label: "Create Your Free Profile", href: "/add-profile" },

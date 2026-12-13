@@ -29,6 +29,10 @@ export default async function JobsPage({
       intro="Openings at assisted living homes, treatment programs, sober living, and home care agencies. Apply straight to the employer."
       postHref="/post/job"
       postLabel="Post a job"
+      sideLinks={[
+        { href: "/ready-to-work", label: "Looking for work? Let employers find you" },
+        { href: "/workers", label: "Hiring? Browse people ready to work" },
+      ]}
       listings={listings}
       county={county}
       secondFilter={{

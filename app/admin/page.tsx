@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { isAdminEmail } from "@/lib/supabase/admin";
-import { ShieldCheck, PlusCircle, Star } from "lucide-react";
+import { ShieldCheck, PlusCircle, Star, Briefcase } from "lucide-react";
 
 export const metadata = { title: "Admin" };
 
@@ -24,6 +24,12 @@ const SECTIONS = [
     description: "Mark a claimed provider Premium once they've paid.",
     href: "/admin/providers",
     icon: Star,
+  },
+  {
+    title: "Jobs and for-sale posts",
+    description: "See every job, for-sale, and for-lease post. Block spam or scams.",
+    href: "/admin/listings",
+    icon: Briefcase,
   },
 ];
 

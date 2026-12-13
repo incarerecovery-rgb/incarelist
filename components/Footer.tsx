@@ -13,6 +13,9 @@ const columns = [
   {
     title: "Providers",
     links: [
+      { label: "Post a Job", href: "/post/job" },
+      { label: "Sell or Lease a Facility", href: "/post" },
+      { label: "My Listings", href: "/my-listings" },
       { label: "Create Your Free Profile", href: "/add-profile" },
       { label: "Get Found by Clients", href: "/for-providers" },
       { label: "Claim Your Listing", href: "/claim" },
@@ -44,8 +47,8 @@ export default function Footer() {
               <span className="font-display text-lg font-semibold text-ink">InCareList</span>
             </span>
             <p className="mt-3 text-sm text-ink/60 max-w-xs">
-              A nationwide directory helping people find trusted behavioral
-              health and care providers — and helping providers get found.
+              California's care marketplace: find providers, find or post
+              care jobs, and buy, sell, or lease care facilities.
             </p>
           </div>
           {columns.map((col) => (

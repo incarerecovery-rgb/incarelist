@@ -3,8 +3,8 @@ import { ShieldCheck, ListChecks, MapPinned, RefreshCw, Phone, LayoutGrid } from
 const reasons = [
   {
     icon: ShieldCheck,
-    title: "Verified providers",
-    body: "Claimed profiles are reviewed before they display a Verified Provider badge.",
+    title: "Verified owners",
+    body: "Only profiles claimed and reviewed by us show the Verified badge. Others come from public state records.",
   },
   {
     icon: LayoutGrid,
@@ -28,8 +28,8 @@ const reasons = [
   },
   {
     icon: MapPinned,
-    title: "Nationwide coverage",
-    body: "Search by state across the entire United States, with more detail added every week.",
+    title: "Built for California",
+    body: "Licensed providers from state records across all 58 counties, with more states coming.",
   },
 ];
 

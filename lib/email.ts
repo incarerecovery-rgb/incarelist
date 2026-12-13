@@ -109,3 +109,69 @@ export async function sendContactMessage({
     return { ok: false, message: "Something went wrong sending your message. Please try again." };
   }
 }
+
+// Delivers a message from the "Contact" form on a job or for-sale post to
+// the poster's account email, with reply-to set to the sender.
+export async function sendListingMessage({
+  to,
+  listingTitle,
+  isJob,
+  senderName,
+  senderEmail,
+  senderPhone,
+  message,
+}: {
+  to: string;
+  listingTitle: string;
+  isJob: boolean;
+  senderName: string;
+  senderEmail: string;
+  senderPhone?: string;
+  message: string;
+}): Promise<ContactMessageResult> {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    return { ok: false, message: "Messaging isn't connected yet. Please use the phone or link on this post." };
+  }
+
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: process.env.NOTIFICATIONS_FROM_EMAIL || "InCareList <onboarding@resend.dev>",
+        to: [to],
+        reply_to: senderEmail,
+        subject: `${isJob ? "New applicant" : "New inquiry"} for "${listingTitle}" via InCareList`,
+        text: [
+          `${isJob ? "Someone applied to" : "Someone asked about"} your InCareList post "${listingTitle}".`,
+          "",
+          `From: ${senderName} <${senderEmail}>`,
+          senderPhone ? `Phone: ${senderPhone}` : null,
+          "",
+          message,
+          "",
+          "---",
+          "Reply directly to this email to respond. Manage your posts at https://incarelist.com/my-listings",
+        ]
+          .filter((line) => line !== null)
+          .join("\n"),
+      }),
+    });
+
+    if (!res.ok) {
+      return { ok: false, message: "Something went wrong sending your message. Please try again." };
+    }
+    return {
+      ok: true,
+      message: isJob
+        ? "Sent. The employer will reply to your email or call you."
+        : "Sent. The seller will reply to your email or call you.",
+    };
+  } catch {
+    return { ok: false, message: "Something went wrong sending your message. Please try again." };
+  }
+}

@@ -20,10 +20,10 @@ export default function PrivacyPage() {
           <section>
             <h2 className="font-display text-xl font-medium text-ink mb-3">Overview</h2>
             <p>
-              InCareList ("we," "us," or "our") operates a nationwide
-              directory of behavioral health and care providers — including
+              InCareList ("we," "us," or "our") operates a California
+              directory and marketplace of behavioral health and care providers — including
               therapists, treatment centers, senior living communities, and
-              home care agencies — across the United States. This policy
+              home care agencies — starting in California. This policy
               explains what information we collect, how we use it, and the
               choices you have.
             </p>

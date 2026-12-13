@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, Plus, X } from "lucide-react";
 
 const NAV_LINKS = [
-  { label: "Browse Providers", href: "/browse" },
-  { label: "Categories", href: "/categories" },
+  { label: "Find Care", href: "/browse" },
+  { label: "Jobs", href: "/jobs" },
+  { label: "For Sale & Lease", href: "/for-sale" },
   { label: "Guides", href: "/guides" },
-  { label: "For Providers", href: "/for-providers" },
+  { label: "For Businesses", href: "/for-providers" },
 ];
 
 export default function Navbar() {
@@ -26,7 +27,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-ink/80">
+        <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-ink/80">
           {NAV_LINKS.map((link) => (
             <Link key={link.href} href={link.href} className="hover:text-navy-600 transition-colors">
               {link.label}
@@ -34,25 +35,26 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden sm:flex items-center gap-3">
+        <div className="ml-auto mr-2 flex items-center gap-3 lg:ml-0 lg:mr-0">
           <Link
             href="/sign-in"
-            className="text-sm font-medium text-ink/80 hover:text-navy-600 transition-colors"
+            className="hidden sm:inline text-sm font-medium text-ink/80 hover:text-navy-600 transition-colors"
           >
             Sign In
           </Link>
           <Link
-            href="/add-profile"
-            className="inline-flex items-center rounded-full bg-orange-500 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-600 transition-colors"
+            href="/post"
+            className="inline-flex items-center gap-1.5 rounded-full bg-orange-500 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-600 transition-colors"
           >
-            Create Free Profile
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            Post
           </Link>
         </div>
 
         <button
           type="button"
           onClick={() => setOpen(!open)}
-          className="sm:hidden flex h-9 w-9 items-center justify-center rounded-lg text-ink"
+          className="lg:hidden flex h-9 w-9 items-center justify-center rounded-lg text-ink"
           aria-label={open ? "Close menu" : "Open menu"}
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -60,7 +62,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="sm:hidden border-t border-line bg-canvas px-6 py-4 space-y-3">
+        <div className="lg:hidden border-t border-line bg-canvas px-6 py-4 space-y-3">
           {NAV_LINKS.map((link) => (
             <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="block text-sm font-medium text-ink/80">
               {link.label}
@@ -69,12 +71,16 @@ export default function Navbar() {
           <Link href="/sign-in" onClick={() => setOpen(false)} className="block text-sm font-medium text-ink/80">
             Sign In
           </Link>
+          <Link href="/my-listings" onClick={() => setOpen(false)} className="block text-sm font-medium text-ink/80">
+            My Listings
+          </Link>
           <Link
-            href="/add-profile"
+            href="/post"
             onClick={() => setOpen(false)}
-            className="inline-flex items-center rounded-full bg-orange-500 px-4 py-2 text-sm font-semibold text-white"
+            className="inline-flex items-center gap-1.5 rounded-full bg-orange-500 px-4 py-2 text-sm font-semibold text-white"
           >
-            Create Free Profile
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            Post a Listing
           </Link>
         </div>
       )}

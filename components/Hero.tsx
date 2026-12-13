@@ -1,5 +1,13 @@
 import Link from "next/link";
+import { Briefcase, Building2, Search, UserPlus } from "lucide-react";
 import SearchBar from "./SearchBar";
+
+const ACTIONS = [
+  { href: "/browse", icon: Search, title: "Find care", body: "Search 18,000+ licensed providers" },
+  { href: "/jobs", icon: Briefcase, title: "Find a job", body: "Caregiver, nurse, tech, and manager openings" },
+  { href: "/post/job", icon: UserPlus, title: "Hire staff", body: "Post a job free" },
+  { href: "/for-sale", icon: Building2, title: "Buy or sell a facility", body: "Facilities and businesses for sale or lease" },
+];
 
 export default function Hero() {
   return (
@@ -26,32 +34,47 @@ export default function Hero() {
 
       <div className="container-page relative py-20 sm:py-28">
         <p className="font-body text-sm font-semibold uppercase tracking-widest text-navy-600 mb-4">
-          California's Care Directory
+          California's care marketplace
         </p>
-        <h1 className="font-display text-4xl sm:text-6xl font-semibold text-ink leading-[1.05] max-w-3xl">
-          Find the right care, without the guesswork.
+        <h1 className="font-display text-4xl sm:text-6xl font-semibold text-ink leading-[1.05] max-w-4xl">
+          Find care, hire staff, and buy or sell care facilities.
         </h1>
-        <p className="mt-3 text-lg font-medium text-navy-700 max-w-xl">
-          Find care you can trust — verified, local, real.
-        </p>
-        <p className="mt-3 text-lg text-ink/70 max-w-xl">
-          Search 18,000+ California providers by name, city, or category —
-          no guesswork, no outdated listings.
+        <p className="mt-4 text-lg text-ink/70 max-w-2xl">
+          18,000+ licensed California providers, care jobs, and facilities for sale, in one place.
+          Free to search. Free to post.
         </p>
 
         <div className="mt-10 rounded-2xl bg-navy-50/60 p-3 shadow-lg shadow-navy-900/5 ring-1 ring-navy-100">
           <SearchBar />
         </div>
 
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {ACTIONS.map(({ href, icon: Icon, title, body }) => (
+            <Link
+              key={href}
+              href={href}
+              className="group flex items-start gap-3 rounded-2xl border border-line bg-white p-4 transition-all hover:border-navy-300 hover:shadow-md"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span>
+                <span className="block font-semibold text-ink group-hover:text-navy-600">{title}</span>
+                <span className="block text-sm text-ink/60">{body}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink/60">
-          <span>All care categories covered</span>
-          <span className="text-navy-300">·</span>
           <span>California, expanding soon</span>
           <span className="text-navy-300">·</span>
-          <span>No cost to search</span>
+          <Link href="/claim" className="underline decoration-orange-300 underline-offset-2 hover:text-orange-600">
+            Claim your free listing
+          </Link>
           <span className="text-navy-300">·</span>
-          <Link href="/add-profile" className="underline decoration-orange-300 underline-offset-2 hover:text-orange-600">
-            Don't see your practice or facility? Create your free profile
+          <Link href="/post" className="underline decoration-orange-300 underline-offset-2 hover:text-orange-600">
+            Post a job or list a facility
           </Link>
         </div>
       </div>

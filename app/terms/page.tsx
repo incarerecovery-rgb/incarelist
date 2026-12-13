@@ -125,6 +125,28 @@ export default function TermsPage() {
           </section>
 
           <section>
+            <h2 className="font-display text-xl font-medium text-ink mb-3">Job, for-sale, and for-lease posts</h2>
+            <p>
+              Anyone with an account can post a job opening, a facility or
+              business for sale, or a space for lease. Posts are free for now
+              and run for 30 days unless renewed. You are responsible for what
+              you post: it must be accurate, lawful, and yours to post. Job
+              posts must follow employment law, including California's pay
+              range rules, and may not state a preference based on race, sex,
+              age, religion, disability, or any other protected trait. Never
+              include resident or patient names, health details, or photos of
+              residents.
+            </p>
+            <p className="mt-3">
+              InCareList only publishes posts. We are not an employer,
+              staffing agency, business broker, or real estate agent; we don't
+              negotiate, screen candidates or buyers, or take a commission or
+              success fee on any hire, sale, or lease. We may remove any post
+              at any time, including posts that look like spam or a scam.
+            </p>
+          </section>
+
+          <section>
             <h2 className="font-display text-xl font-medium text-ink mb-3">Premium subscriptions</h2>
             <p>
               Premium subscriptions are billed annually via Stripe at the

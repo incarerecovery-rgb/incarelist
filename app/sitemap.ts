@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllProviderPaths } from "@/lib/data/providers";
 import { GUIDES } from "@/lib/guides";
+import { getAllActiveListingSlugs } from "@/lib/data/listings";
 
 const BASE_URL = "https://incarelist.com";
 
@@ -9,7 +10,7 @@ const BASE_URL = "https://incarelist.com";
 // data imported directly into Supabase (like CSV imports), which don't
 // go through the app's approval flow and so can't trigger an instant
 // refresh the way approveSubmission() does.
-export const revalidate = 86400; // 24 hours, in seconds
+export const revalidate = 3600; // 1 hour, so new job posts reach Google quickly
 
 // States where we currently have real, live provider data. Update this
 // list as more states get populated with data.
@@ -44,6 +45,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
     { url: BASE_URL, lastModified: now, changeFrequency: "daily", priority: 1 },
     { url: `${BASE_URL}/browse`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
+    { url: `${BASE_URL}/jobs`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
+    { url: `${BASE_URL}/for-sale`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
+    { url: `${BASE_URL}/post`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE_URL}/categories`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE_URL}/guides`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: `${BASE_URL}/for-providers`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
@@ -84,5 +88,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.5,
   }));
 
-  return [...staticPages, ...guidePages, ...categoryStatePages, ...providerPages];
+  const listingPages: MetadataRoute.Sitemap = (await getAllActiveListingSlugs()).map((l) => ({
+    url: `${BASE_URL}/listings/${l.slug}`,
+    lastModified: new Date(l.createdAt),
+    changeFrequency: "weekly",
+    priority: 0.7,
+  }));
+
+  return [...staticPages, ...listingPages, ...guidePages, ...categoryStatePages, ...providerPages];
 }

@@ -31,8 +31,9 @@ export default function AboutPage() {
           <p>
             InCareList covers the full continuum of care in one place — from
             therapists and psychiatrists to substance use treatment,
-            assisted living, memory care, and home health — organized by
-            state across the United States. Every provider gets a free,
+            assisted living, memory care, and home health — starting with
+            California. It's also where care businesses post jobs and list
+            facilities for sale or lease. Every provider gets a free,
             accurate profile from day one — providers can claim their
             profile to keep it up to date, and upgrade if they want a fuller
             listing.

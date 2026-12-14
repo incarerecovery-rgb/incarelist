@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { getAllProviderPaths } from "@/lib/data/providers";
 import { GUIDES } from "@/lib/guides";
 import { getAllActiveListingSlugs } from "@/lib/data/listings";
+import { countySlug } from "@/lib/listings";
 
 const BASE_URL = "https://incarelist.com";
 
@@ -47,6 +48,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/browse`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${BASE_URL}/jobs`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${BASE_URL}/for-sale`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
+    { url: `${BASE_URL}/services`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
     { url: `${BASE_URL}/post`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE_URL}/categories`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE_URL}/guides`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
@@ -88,12 +90,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.5,
   }));
 
-  const listingPages: MetadataRoute.Sitemap = (await getAllActiveListingSlugs()).map((l) => ({
+  const activeListings = await getAllActiveListingSlugs();
+
+  // County job pages, only for counties that currently have open jobs.
+  const jobCounties = Array.from(new Set(activeListings.filter((l) => l.type === "job").map((l) => l.county)));
+  const countyJobPages: MetadataRoute.Sitemap = jobCounties.map((county) => ({
+    url: `${BASE_URL}/jobs/${countySlug(county)}`,
+    lastModified: now,
+    changeFrequency: "daily",
+    priority: 0.8,
+  }));
+
+  const listingPages: MetadataRoute.Sitemap = activeListings.map((l) => ({
     url: `${BASE_URL}/listings/${l.slug}`,
     lastModified: new Date(l.createdAt),
     changeFrequency: "weekly",
     priority: 0.7,
   }));
 
-  return [...staticPages, ...listingPages, ...guidePages, ...categoryStatePages, ...providerPages];
+  return [...staticPages, ...countyJobPages, ...listingPages, ...guidePages, ...categoryStatePages, ...providerPages];
 }

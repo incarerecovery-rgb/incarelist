@@ -1,6 +1,7 @@
+import Link from "next/link";
 import ListingBoard from "@/components/ListingBoard";
 import { getActiveListings } from "@/lib/data/listings";
-import { CA_COUNTIES, JOB_ROLES } from "@/lib/listings";
+import { CA_COUNTIES, JOB_ROLES, countySlug } from "@/lib/listings";
 
 export const metadata = {
   title: "Caregiver & Healthcare Jobs in California",
@@ -22,7 +23,11 @@ export default async function JobsPage({
 
   const listings = await getActiveListings({ types: ["job"], county, jobRole: role });
 
+  const allJobs = county || role ? await getActiveListings({ types: ["job"] }) : listings;
+  const countiesWithJobs = Array.from(new Set(allJobs.map((l) => l.county))).sort();
+
   return (
+    <>
     <ListingBoard
       eyebrow="Care jobs"
       title="Healthcare and caregiver jobs in California"
@@ -47,5 +52,22 @@ export default async function JobsPage({
           : "No jobs posted yet. Be the first employer here."
       }
     />
+    {countiesWithJobs.length > 0 && (
+      <section className="container-page pb-16">
+        <h2 className="font-display text-lg font-semibold text-ink mb-3">Jobs by county</h2>
+        <div className="flex flex-wrap gap-2">
+          {countiesWithJobs.map((c) => (
+            <Link
+              key={c}
+              href={`/jobs/${countySlug(c)}`}
+              className="rounded-full border border-line bg-white px-4 py-2 text-sm text-ink/80 hover:border-navy-300 hover:text-navy-600"
+            >
+              {c} County
+            </Link>
+          ))}
+        </div>
+      </section>
+    )}
+    </>
   );
 }

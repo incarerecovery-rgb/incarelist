@@ -21,25 +21,26 @@ export default async function ClaimPage({
       <div className="container-page py-20">
         <div className="mx-auto max-w-md text-center">
           <h1 className="font-display text-2xl font-semibold text-ink mb-3">
-            Which profile would you like to claim?
+            Get your business listed
           </h1>
           <p className="text-ink/60 mb-6">
-            Search for your business and click "Claim This Profile" on its
-            listing — or, if it's not listed yet, create it.
+            We already list 18,000+ California providers from state records. Find
+            yours and click "Claim This Profile", or add it if it isn't listed yet.
+            Both are free.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               href="/browse"
               className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white hover:bg-orange-600"
             >
-              Search profiles
+              Find my listing
             </Link>
             <Link
               href="/add-profile"
               className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-line px-5 py-3 text-sm font-semibold text-ink hover:bg-mist"
             >
               <PlusCircle className="h-4 w-4" aria-hidden="true" />
-              Create your free profile
+              Add a new listing
             </Link>
           </div>
         </div>

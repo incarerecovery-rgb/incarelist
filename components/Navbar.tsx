@@ -7,9 +7,8 @@ import { Menu, Plus, X } from "lucide-react";
 const NAV_LINKS = [
   { label: "Find Care", href: "/browse" },
   { label: "Jobs", href: "/jobs" },
+  { label: "Services", href: "/services" },
   { label: "For Sale & Lease", href: "/for-sale" },
-  { label: "Guides", href: "/guides" },
-  { label: "For Businesses", href: "/for-providers" },
 ];
 
 export default function Navbar() {

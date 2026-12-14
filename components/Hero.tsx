@@ -70,11 +70,11 @@ export default function Hero() {
           <span>California, expanding soon</span>
           <span className="text-navy-300">·</span>
           <Link href="/claim" className="underline decoration-orange-300 underline-offset-2 hover:text-orange-600">
-            Claim your free listing
+            Get your business listed free
           </Link>
           <span className="text-navy-300">·</span>
-          <Link href="/post" className="underline decoration-orange-300 underline-offset-2 hover:text-orange-600">
-            Post a job or list a facility
+          <Link href="/post/service" className="underline decoration-orange-300 underline-offset-2 hover:text-orange-600">
+            Offer your services
           </Link>
         </div>
       </div>

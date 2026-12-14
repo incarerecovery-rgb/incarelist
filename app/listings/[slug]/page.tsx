@@ -1,10 +1,15 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Briefcase, Building2, ExternalLink, KeyRound, MapPin, Phone, User } from "lucide-react";
+import { ArrowLeft, Briefcase, Building2, CalendarDays, ExternalLink, KeyRound, MapPin, Phone, User, Wrench } from "lucide-react";
+import { Suspense } from "react";
 import ListingContactForm from "@/components/ListingContactForm";
+import PostedBanner from "@/components/PostedBanner";
 import { getListingBySlug } from "@/lib/data/listings";
 import {
+  EVENT_FORMATS,
   employmentLabel,
+  formatEventWhen,
+  nextEventStart,
   formatPay,
   formatPrice,
   locationLabel,
@@ -17,6 +22,8 @@ const typeMeta = {
   job: { icon: Briefcase, label: "Job", back: { href: "/jobs", label: "All jobs" } },
   sale: { icon: Building2, label: "For sale", back: { href: "/for-sale", label: "All facilities for sale or lease" } },
   lease: { icon: KeyRound, label: "For lease", back: { href: "/for-sale?kind=lease", label: "All spaces for lease" } },
+  service: { icon: Wrench, label: "Service", back: { href: "/services", label: "All services" } },
+  event: { icon: CalendarDays, label: "Event", back: { href: "/events", label: "All events" } },
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -79,6 +86,40 @@ function jobPostingJsonLd(l: Listing) {
   };
 }
 
+// Structured data so Google can show the event in event search results.
+function eventJsonLd(l: Listing) {
+  const start = nextEventStart(l);
+  if (!start) return null;
+  const length = l.eventEnd && l.eventStart ? new Date(l.eventEnd).getTime() - new Date(l.eventStart).getTime() : 0;
+  const online = l.eventFormat === "online";
+  const place = {
+    "@type": "Place",
+    name: l.venue ?? l.orgName ?? "Event location",
+    address: {
+      "@type": "PostalAddress",
+      ...(l.city ? { addressLocality: l.city } : {}),
+      addressRegion: "CA",
+      addressCountry: "US",
+    },
+  };
+  return {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: l.title,
+    description: l.description,
+    startDate: start.toISOString(),
+    ...(length > 0 ? { endDate: new Date(start.getTime() + length).toISOString() } : {}),
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: online
+      ? "https://schema.org/OnlineEventAttendanceMode"
+      : l.eventFormat === "hybrid"
+        ? "https://schema.org/MixedEventAttendanceMode"
+        : "https://schema.org/OfflineEventAttendanceMode",
+    location: online ? { "@type": "VirtualLocation", url: l.applyUrl ?? "https://incarelist.com" } : place,
+    ...(l.orgName ? { organizer: { "@type": "Organization", name: l.orgName } } : {}),
+  };
+}
+
 function Fact({ label, value }: { label: string; value: string | null }) {
   if (!value) return null;
   return (
@@ -98,36 +139,68 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
   const Icon = meta.icon;
   const isJob = listing.type === "job";
 
-  const facts = isJob
-    ? [
-        { label: "Pay", value: formatPay(listing) },
-        { label: "Role", value: listing.jobRole },
-        { label: "Schedule", value: employmentLabel(listing.employmentType) },
-        { label: "Shift", value: listing.shift },
-      ]
-    : [
-        { label: listing.type === "sale" ? "Asking price" : "Rent", value: formatPrice(listing) },
-        { label: "Type", value: listing.facilityType },
-        { label: "Licensed capacity", value: listing.capacity ? `${listing.capacity} beds` : null },
-        {
-          label: "Real estate",
-          value:
-            listing.type === "sale" && listing.realEstateIncluded !== null
-              ? listing.realEstateIncluded
-                ? "Included"
-                : "Business only"
-              : null,
-        },
-      ];
+  const isSaleOrLease = listing.type === "sale" || listing.type === "lease";
+  const facts =
+    listing.type === "job"
+      ? [
+          { label: "Pay", value: formatPay(listing) },
+          { label: "Role", value: listing.jobRole },
+          { label: "Schedule", value: employmentLabel(listing.employmentType) },
+          { label: "Shift", value: listing.shift },
+        ]
+      : listing.type === "service"
+        ? [
+            { label: "Service", value: listing.serviceCategory },
+            { label: "Serves", value: listing.serviceArea },
+          ]
+        : listing.type === "event"
+          ? [
+              { label: "When", value: formatEventWhen(listing) },
+              { label: "Format", value: EVENT_FORMATS.find((f) => f.value === listing.eventFormat)?.label ?? null },
+              { label: "Where", value: listing.venue },
+            ]
+          : [
+              { label: listing.type === "sale" ? "Asking price" : "Rent", value: formatPrice(listing) },
+              { label: "Type", value: listing.facilityType },
+              { label: "Licensed capacity", value: listing.capacity ? `${listing.capacity} beds` : null },
+              {
+                label: "Real estate",
+                value:
+                  listing.type === "sale" && listing.realEstateIncluded !== null
+                    ? listing.realEstateIncluded
+                      ? "Included"
+                      : "Business only"
+                    : null,
+              },
+            ];
+  const ld = isJob ? jobPostingJsonLd(listing) : listing.type === "event" ? eventJsonLd(listing) : null;
+  const contactHeading = isJob
+    ? "Apply for this job"
+    : listing.type === "service"
+      ? "Contact this business"
+      : listing.type === "event"
+        ? "Contact the organizer"
+        : "Contact the seller";
+  const posterLabel = isJob
+    ? "employer"
+    : listing.type === "service"
+      ? "business"
+      : listing.type === "event"
+        ? "organizer"
+        : "owner or broker";
 
   return (
     <div className="container-page py-12">
-      {isJob && (
+      {ld && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jobPostingJsonLd(listing)).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }}
         />
       )}
+
+      <Suspense fallback={null}>
+        <PostedBanner />
+      </Suspense>
 
       <Link href={meta.back.href} className="inline-flex items-center gap-1.5 text-sm font-medium text-navy-600 hover:text-navy-700">
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -157,7 +230,7 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
 
           <div className="mt-8 whitespace-pre-line leading-relaxed text-ink/80">{listing.description}</div>
 
-          {!isJob && (
+          {isSaleOrLease && (
             <p className="mt-8 rounded-xl border border-line bg-mist p-4 text-sm text-ink/70">
               Care facility licenses generally don't transfer to a buyer. Confirm licensing requirements with the
               California Department of Social Services or Department of Health Care Services before you buy or lease.
@@ -165,8 +238,8 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
           )}
 
           <p className="mt-8 text-xs text-ink/50">
-            Posted by the {isJob ? "employer" : "owner or broker"}. InCareList publishes posts but isn't the employer,
-            broker, or agent. Something wrong with this post?{" "}
+            Posted by the {posterLabel}. InCareList publishes posts but isn't the employer, broker, agent, or
+            organizer, and doesn't endorse any business. Something wrong with this post?{" "}
             <Link href="/contact" className="underline">Report it</Link>.
           </p>
         </article>
@@ -194,16 +267,14 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
                   className="flex items-center gap-2 text-sm font-medium text-navy-600 hover:text-navy-700"
                 >
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                  {isJob ? "Apply on their website" : "More details"}
+                  {isJob ? "Apply on their website" : listing.type === "event" ? "Event details or registration" : "Visit their website"}
                 </a>
               )}
             </div>
           )}
 
           <div className="rounded-2xl border border-line bg-white p-5">
-            <h2 className="font-display text-lg font-semibold text-ink mb-4">
-              {isJob ? "Apply for this job" : "Contact the seller"}
-            </h2>
+            <h2 className="font-display text-lg font-semibold text-ink mb-4">{contactHeading}</h2>
             <ListingContactForm slug={listing.slug} isJob={isJob} />
           </div>
         </aside>

@@ -125,11 +125,14 @@ export default function TermsPage() {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-medium text-ink mb-3">Job, for-sale, and for-lease posts</h2>
+            <h2 className="font-display text-xl font-medium text-ink mb-3">Job, service, for-sale, and for-lease posts</h2>
             <p>
-              Anyone with an account can post a job opening, a facility or
-              business for sale, or a space for lease. Posts are free for now
-              and run for 30 days unless renewed. You are responsible for what
+              Anyone can post a job opening, services offered to care
+              businesses, a facility or business for sale, or a space for
+              lease, after confirming their email address. Posts are free for
+              now and run for 30 days (90 days for services) unless renewed.
+              Service providers must hold any license their service requires.
+              InCareList doesn't endorse or vet any business that posts. You are responsible for what
               you post: it must be accurate, lawful, and yours to post. Job
               posts must follow employment law, including California's pay
               range rules, and may not state a preference based on race, sex,

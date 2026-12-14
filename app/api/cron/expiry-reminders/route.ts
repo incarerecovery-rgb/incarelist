@@ -41,6 +41,7 @@ export async function POST(request: Request) {
     .from("listings")
     .select("id, user_id, title, type, expires_at")
     .eq("status", "active")
+    .neq("type", "event")
     .is("reminder_sent_at", null)
     .gt("expires_at", new Date(now).toISOString())
     .lte("expires_at", new Date(now + 3 * DAY).toISOString())
@@ -61,12 +62,14 @@ export async function POST(request: Request) {
       text: [
         `Your ${post.type === "job" ? "job post" : "listing"} "${post.title}" comes off InCareList on ${when}.`,
         "",
-        "Still need it? Renew it free for another 30 days:",
+        `Still need it? Renew it free for another ${post.type === "service" ? 90 : 30} days:`,
         `${SITE}/my-listings`,
         "",
         post.type === "job"
           ? "Already hired? You don't need to do anything. It will come down on its own."
-          : "Already sold or leased? You don't need to do anything. It will come down on its own.",
+          : post.type === "service"
+            ? "No longer offering this? You don't need to do anything. It will come down on its own."
+            : "Already sold or leased? You don't need to do anything. It will come down on its own.",
         "",
         "— InCareList",
       ].join("\n"),

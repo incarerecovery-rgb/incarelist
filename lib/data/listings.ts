@@ -61,17 +61,19 @@ export async function getListingBySlug(slug: string): Promise<Listing | null> {
   return toListing(data);
 }
 
-export async function getAllActiveListingSlugs(): Promise<{ slug: string; createdAt: string }[]> {
+export async function getAllActiveListingSlugs(): Promise<
+  { slug: string; createdAt: string; type: string; county: string }[]
+> {
   const supabase = publicClient();
   if (!supabase) return [];
 
   const { data } = await supabase
     .from("listings")
-    .select("slug, created_at")
+    .select("slug, created_at, type, county")
     .eq("status", "active")
     .gt("expires_at", new Date().toISOString())
     .order("created_at", { ascending: false })
     .limit(5000);
 
-  return (data ?? []).map((r: any) => ({ slug: r.slug, createdAt: r.created_at }));
+  return (data ?? []).map((r: any) => ({ slug: r.slug, createdAt: r.created_at, type: r.type, county: r.county }));
 }

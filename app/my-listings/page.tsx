@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { removeListing, renewListing } from "@/lib/actions/listings";
-import { LISTING_COLUMNS, daysLeft, listingHref, toListing, type Listing } from "@/lib/listings";
+import { LISTING_COLUMNS, LISTING_TYPES, daysForType, daysLeft, listingHref, toListing, type Listing } from "@/lib/listings";
 
 export const metadata = {
   title: "My Listings",
@@ -87,16 +87,18 @@ export default async function MyListingsPage() {
                     )}
                   </p>
                   <p className="text-sm text-ink/60">
-                    {l.type === "job" ? "Job" : l.type === "sale" ? "For sale" : "For lease"} · {l.county} County
+                    {LISTING_TYPES.find((t) => t.type === l.type)?.label ?? l.type} · {l.county} County
                   </p>
                 </div>
                 {l.status !== "blocked" && (
                   <div className="flex gap-2">
-                    <form action={renewListing.bind(null, l.id, l.expiresAt)}>
-                      <button className="rounded-xl border border-line px-4 py-2 text-sm font-semibold text-ink hover:border-navy-300">
-                        {isLive ? "Add 30 days" : "Renew free"}
-                      </button>
-                    </form>
+                    {l.type !== "event" && (
+                      <form action={renewListing.bind(null, l.id, l.expiresAt, l.type)}>
+                        <button className="rounded-xl border border-line px-4 py-2 text-sm font-semibold text-ink hover:border-navy-300">
+                          {isLive ? `Add ${daysForType(l.type)} days` : "Renew free"}
+                        </button>
+                      </form>
+                    )}
                     {l.status === "active" && (
                       <form action={removeListing.bind(null, l.id)}>
                         <button className="rounded-xl border border-line px-4 py-2 text-sm font-semibold text-red-700 hover:border-red-300">

@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { Briefcase, Building2, KeyRound, MapPin } from "lucide-react";
+import { Briefcase, Building2, CalendarDays, KeyRound, MapPin, Wrench } from "lucide-react";
 import {
+  EVENT_FORMATS,
   employmentLabel,
+  formatEventWhen,
   formatPay,
   formatPrice,
   listingHref,
@@ -13,6 +15,8 @@ const typeMeta = {
   job: { icon: Briefcase, label: "Job", className: "bg-teal-50 text-teal-700" },
   sale: { icon: Building2, label: "For sale", className: "bg-orange-50 text-orange-700" },
   lease: { icon: KeyRound, label: "For lease", className: "bg-navy-50 text-navy-700" },
+  service: { icon: Wrench, label: "Service", className: "bg-purple-50 text-purple-700" },
+  event: { icon: CalendarDays, label: "Event", className: "bg-green-50 text-green-700" },
 };
 
 function postedAgo(createdAt: string) {
@@ -26,12 +30,17 @@ export default function ListingCard({ listing }: { listing: Listing }) {
   const meta = typeMeta[listing.type];
   const Icon = meta.icon;
   const pay = listing.type === "job" ? formatPay(listing) : null;
-  const price = listing.type !== "job" ? formatPrice(listing) : null;
+  const price = listing.type === "sale" || listing.type === "lease" ? formatPrice(listing) : null;
+  const when = listing.type === "event" ? formatEventWhen(listing) : null;
 
   const details =
     listing.type === "job"
       ? [listing.jobRole, employmentLabel(listing.employmentType)]
-      : [
+      : listing.type === "service"
+        ? [listing.serviceCategory, listing.serviceArea ? `Serves ${listing.serviceArea}` : null]
+        : listing.type === "event"
+          ? [EVENT_FORMATS.find((f) => f.value === listing.eventFormat)?.label ?? null, listing.venue]
+          : [
           listing.facilityType,
           listing.capacity ? `${listing.capacity}-bed capacity` : null,
           listing.type === "sale" && listing.realEstateIncluded ? "Real estate included" : null,
@@ -47,7 +56,7 @@ export default function ListingCard({ listing }: { listing: Listing }) {
           <Icon className="h-3.5 w-3.5" aria-hidden="true" />
           {meta.label}
         </span>
-        <span className="text-xs text-ink/50">{postedAgo(listing.createdAt)}</span>
+        {listing.type !== "event" && <span className="text-xs text-ink/50">{postedAgo(listing.createdAt)}</span>}
       </div>
 
       <div>
@@ -59,6 +68,8 @@ export default function ListingCard({ listing }: { listing: Listing }) {
         )}
         {listing.confidential && <p className="text-sm text-ink/70">Confidential listing</p>}
       </div>
+
+      {when && <p className="text-sm font-semibold text-green-700">{when}</p>}
 
       <p className="flex items-center gap-1.5 text-sm text-ink/60">
         <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />

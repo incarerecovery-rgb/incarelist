@@ -10,7 +10,8 @@ import {
   FACILITY_TYPES,
   JOB_ROLES,
   PAY_UNITS,
-  POST_DAYS,
+  SERVICE_CATEGORIES,
+  daysForType,
   listingHref,
   type ListingType,
 } from "@/lib/listings";
@@ -30,9 +31,10 @@ function Hint({ children }: { children: React.ReactNode }) {
   return <p className="mt-1.5 text-xs text-ink/50">{children}</p>;
 }
 
-export default function ListingForm({ type }: { type: ListingType }) {
+export default function ListingForm({ type, signedInEmail }: { type: ListingType; signedInEmail: string | null }) {
   const [isPending, startTransition] = useTransition();
-  const [result, setResult] = useState<{ ok: boolean; message: string; slug?: string } | null>(null);
+  const [result, setResult] = useState<{ ok: boolean; message: string; slug?: string; pending?: boolean } | null>(null);
+  const days = daysForType(type);
   const [confidential, setConfidential] = useState(false);
 
   function handleSubmit(formData: FormData) {
@@ -43,6 +45,18 @@ export default function ListingForm({ type }: { type: ListingType }) {
     });
   }
 
+  if (result?.ok && result.pending) {
+    return (
+      <div className="flex gap-3 rounded-2xl border border-line bg-navy-50 p-6">
+        <CheckCircle2 className="h-5 w-5 shrink-0 text-navy-600 mt-0.5" aria-hidden="true" />
+        <div>
+          <p className="font-semibold text-ink">Check your email</p>
+          <p className="mt-1 text-sm text-ink/70">{result.message}</p>
+        </div>
+      </div>
+    );
+  }
+
   if (result?.ok && result.slug) {
     return (
       <div className="space-y-4">
@@ -51,7 +65,7 @@ export default function ListingForm({ type }: { type: ListingType }) {
           <div>
             <p className="font-semibold text-ink">Your post is live</p>
             <p className="mt-1 text-sm text-ink/70">
-              It runs for {POST_DAYS} days, free. Replies come to the email you signed in with.
+              It runs for {days} days, free. Replies come to the email you signed in with.
               You can renew or take it down anytime from My Listings.
             </p>
           </div>
@@ -81,10 +95,15 @@ export default function ListingForm({ type }: { type: ListingType }) {
   }
 
   const isJob = type === "job";
+  const isService = type === "service";
 
   return (
     <form action={handleSubmit} className="max-w-2xl space-y-8">
       <input type="hidden" name="type" value={type} />
+      {/* Honeypot: hidden from people, often filled in by spam bots. */}
+      <div className="hidden" aria-hidden="true">
+        <input name="website" tabIndex={-1} autoComplete="off" />
+      </div>
 
       {result && !result.ok && (
         <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{result.message}</p>
@@ -92,7 +111,7 @@ export default function ListingForm({ type }: { type: ListingType }) {
 
       <section className="space-y-4">
         <h2 className="font-display text-lg font-semibold text-ink">
-          {isJob ? "The job" : type === "sale" ? "What's for sale" : "What's for lease"}
+          {isJob ? "The job" : isService ? "Your business" : type === "sale" ? "What's for sale" : "What's for lease"}
         </h2>
 
         <div>
@@ -107,7 +126,9 @@ export default function ListingForm({ type }: { type: ListingType }) {
             placeholder={
               isJob
                 ? "e.g. Caregiver, day shift, 6-bed assisted living"
-                : type === "sale"
+                : isService
+                  ? "e.g. Insurance for RCFEs, ARFs, and treatment centers"
+                  : type === "sale"
                   ? "e.g. Licensed 6-bed RCFE with real estate"
                   : "e.g. Licensed ARF home for lease, 6 beds"
             }
@@ -156,6 +177,34 @@ export default function ListingForm({ type }: { type: ListingType }) {
             <div>
               <Label htmlFor="shift">Shift or hours</Label>
               <input id="shift" name="shift" maxLength={120} className={input} placeholder="e.g. 7am–3pm, weekends" />
+            </div>
+          </>
+        ) : isService ? (
+          <>
+            <div>
+              <Label htmlFor="orgName" required>Business name</Label>
+              <input id="orgName" name="orgName" required maxLength={120} className={input} />
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <Label htmlFor="serviceCategory" required>Kind of service</Label>
+                <select id="serviceCategory" name="serviceCategory" required className={input} defaultValue="">
+                  <option value="">Select</option>
+                  {SERVICE_CATEGORIES.map((c) => (
+                    <option key={c} value={c}>{c}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <Label htmlFor="serviceArea">Areas you serve</Label>
+                <input
+                  id="serviceArea"
+                  name="serviceArea"
+                  maxLength={200}
+                  className={input}
+                  placeholder="e.g. All of Southern California"
+                />
+              </div>
             </div>
           </>
         ) : (
@@ -222,7 +271,7 @@ export default function ListingForm({ type }: { type: ListingType }) {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <Label htmlFor="county" required>County</Label>
+            <Label htmlFor="county" required>{isService ? "Main county" : "County"}</Label>
             <select id="county" name="county" required className={input} defaultValue="">
               <option value="">Select a county</option>
               {CA_COUNTIES.map((c) => (
@@ -230,7 +279,7 @@ export default function ListingForm({ type }: { type: ListingType }) {
               ))}
             </select>
           </div>
-          {!(confidential && !isJob) && (
+          {!(confidential && (type === "sale" || type === "lease")) && (
             <div>
               <Label htmlFor="city">City</Label>
               <input id="city" name="city" maxLength={80} className={input} />
@@ -251,22 +300,36 @@ export default function ListingForm({ type }: { type: ListingType }) {
             placeholder={
               isJob
                 ? "Duties, requirements (certifications, experience, languages), benefits, and how soon you need someone."
-                : "Key details buyers ask about: license status, census, staff, building, reason for selling, and terms."
+                : isService
+                  ? "What you offer care businesses, who you work with, licenses or certifications, and how to get started."
+                  : "Key details buyers ask about: license status, census, staff, building, reason for selling, and terms."
             }
           />
           <Hint>
             Never include resident or patient names, health details, or photos of residents.
-            {!isJob && " Care facility licenses generally don't transfer to a buyer; buyers should confirm licensing with the state."}
+            {(type === "sale" || type === "lease") &&
+              " Care facility licenses generally don't transfer to a buyer; buyers should confirm licensing with the state."}
           </Hint>
         </div>
       </section>
 
       <section className="space-y-4">
         <h2 className="font-display text-lg font-semibold text-ink">How people reach you</h2>
-        <p className="text-sm text-ink/60">
-          Every post has a contact form that emails you at the address you signed in with. That address is never shown.
-          Anything you add below is shown publicly on the post.
-        </p>
+        {signedInEmail ? (
+          <p className="text-sm text-ink/60">
+            Every post has a contact form that emails you at {signedInEmail}. That address is never shown. Anything
+            you add below is shown publicly on the post.
+          </p>
+        ) : (
+          <div>
+            <Label htmlFor="email" required>Your email</Label>
+            <input id="email" name="email" type="email" required maxLength={120} className={input} autoComplete="email" />
+            <Hint>
+              We'll email you a link to publish your post. Messages from the post's contact form come here too. Your
+              email is never shown publicly. Anything you add below is.
+            </Hint>
+          </div>
+        )}
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <Label htmlFor="contactName">Contact name</Label>
@@ -278,8 +341,10 @@ export default function ListingForm({ type }: { type: ListingType }) {
           </div>
         </div>
         <div>
-          <Label htmlFor="applyUrl">{isJob ? "Link to apply on your website" : "Link to more details"}</Label>
-          <input id="applyUrl" name="applyUrl" maxLength={300} className={input} placeholder={isJob ? "Optional, e.g. mysite.com/careers" : "Optional, e.g. a broker page or photo gallery"} />
+          <Label htmlFor="applyUrl">
+            {isJob ? "Link to apply on your website" : isService ? "Your website" : "Link to more details"}
+          </Label>
+          <input id="applyUrl" name="applyUrl" maxLength={300} className={input} placeholder={isJob ? "Optional, e.g. mysite.com/careers" : isService ? "Optional, e.g. yourbusiness.com" : "Optional, e.g. a broker page or photo gallery"} />
         </div>
       </section>
 
@@ -289,10 +354,10 @@ export default function ListingForm({ type }: { type: ListingType }) {
           disabled={isPending}
           className="inline-flex w-full items-center justify-center rounded-xl bg-orange-500 px-4 py-3 text-sm font-semibold text-white hover:bg-orange-600 disabled:opacity-60"
         >
-          {isPending ? "Posting…" : "Post it free"}
+          {isPending ? "Posting…" : signedInEmail ? "Post it free" : "Post it free (we'll email you a link)"}
         </button>
         <p className="text-xs text-ink/50">
-          Free for {POST_DAYS} days. By posting you agree to our{" "}
+          Free for {days} days. By posting you agree to our{" "}
           <Link href="/terms" className="underline">Terms</Link>. InCareList publishes posts; it isn't an employer, broker, or agent.
         </p>
       </div>

@@ -11,17 +11,26 @@ const columns = [
     links: CATEGORIES.slice(9).map((c) => ({ label: c.name, href: `/browse?category=${c.slug}` })),
   },
   {
-    title: "Providers",
+    title: "For Businesses",
     links: [
+      { label: "Get Listed Free", href: "/claim" },
       { label: "Post a Job", href: "/post/job" },
+      { label: "Offer Your Services", href: "/post/service" },
+      { label: "Sell or Lease a Facility", href: "/post/sale" },
       { label: "Browse Staff Ready to Work", href: "/workers" },
-      { label: "Looking for Work? Get Found", href: "/ready-to-work" },
-      { label: "Sell or Lease a Facility", href: "/post" },
+      { label: "Premium Benefits", href: "/for-providers" },
       { label: "My Listings", href: "/my-listings" },
-      { label: "Create Your Free Profile", href: "/add-profile" },
-      { label: "Get Found by Clients", href: "/for-providers" },
-      { label: "Claim Your Listing", href: "/claim" },
-      { label: "Provider Sign In", href: "/sign-in" },
+      { label: "Sign In", href: "/sign-in" },
+    ],
+  },
+  {
+    title: "Find",
+    links: [
+      { label: "Care Providers", href: "/browse" },
+      { label: "Jobs", href: "/jobs" },
+      { label: "Looking for Work? Get Found", href: "/ready-to-work" },
+      { label: "Services for Care Businesses", href: "/services" },
+      { label: "Facilities for Sale & Lease", href: "/for-sale" },
     ],
   },
   {
@@ -40,7 +49,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-line bg-mist mt-24">
       <div className="container-page py-14">
-        <div className="grid grid-cols-2 gap-8 md:grid-cols-5">
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-6">
           <div className="col-span-2 md:col-span-1">
             <span className="flex items-center gap-2">
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-navy-500 text-white font-display font-bold text-xs">

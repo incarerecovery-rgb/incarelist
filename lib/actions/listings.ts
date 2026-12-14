@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient, isAdminEmail } from "@/lib/supabase/admin";
-import { sendAdminNotification, sendListingMessage } from "@/lib/email";
+import { sendAdminNotification, sendListingMessage, sendPlainEmail } from "@/lib/email";
 import { normalizeUrl } from "@/lib/normalize-url";
 import { slugify } from "@/lib/slugify";
 import {
@@ -12,14 +12,17 @@ import {
   FACILITY_TYPES,
   JOB_ROLES,
   PAY_UNITS,
-  POST_DAYS,
+  SERVICE_CATEGORIES,
+  daysForType,
   isListingType,
+  type ListingType,
 } from "@/lib/listings";
 
 export interface ListingActionResult {
   ok: boolean;
   message: string;
   slug?: string;
+  pending?: boolean;
 }
 
 function text(formData: FormData, key: string, max = 5000) {
@@ -43,19 +46,15 @@ function refreshListingPages(slug?: string) {
   if (slug) revalidatePath(`/listings/${slug}`);
 }
 
-export async function createListing(formData: FormData): Promise<ListingActionResult> {
-  const supabase = await createClient();
-  if (!supabase) {
-    return { ok: false, message: "Not connected to a database yet — add Supabase keys to enable posting." };
-  }
+// Types people can post today. "event" exists in the database but is
+// switched off until the site has more activity.
+const POSTABLE_TYPES = ["job", "sale", "lease", "service"];
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return { ok: false, message: "Please sign in before posting." };
-
+// Validates a submitted post and turns it into a database row (without an
+// owner yet). Returns an error message instead when something is missing.
+function buildListingRow(formData: FormData): { row: Record<string, unknown> } | { error: string } {
   const type = text(formData, "type", 10);
-  if (!isListingType(type)) return { ok: false, message: "Please choose what you're posting." };
+  if (!isListingType(type) || !POSTABLE_TYPES.includes(type)) return { error: "Please choose what you're posting." };
 
   const title = text(formData, "title", 120);
   const orgName = text(formData, "orgName", 120);
@@ -66,14 +65,11 @@ export async function createListing(formData: FormData): Promise<ListingActionRe
   const contactPhone = text(formData, "contactPhone", 40);
   const applyUrl = normalizeUrl(text(formData, "applyUrl", 300));
 
-  if (title.length < 5) return { ok: false, message: "Please add a title of at least 5 characters." };
-  if (!CA_COUNTIES.includes(county)) return { ok: false, message: "Please choose a California county." };
-  if (description.length < 20) {
-    return { ok: false, message: "Please add a description of at least 20 characters." };
-  }
+  if (title.length < 5) return { error: "Please add a title of at least 5 characters." };
+  if (!CA_COUNTIES.includes(county)) return { error: "Please choose a California county." };
+  if (description.length < 20) return { error: "Please add a description of at least 20 characters." };
 
   const row: Record<string, unknown> = {
-    user_id: user.id,
     type,
     title,
     org_name: orgName || null,
@@ -84,7 +80,6 @@ export async function createListing(formData: FormData): Promise<ListingActionRe
     contact_phone: contactPhone || null,
     apply_url: applyUrl || null,
     status: "active",
-    expires_at: new Date(Date.now() + POST_DAYS * 86_400_000).toISOString(),
   };
 
   if (type === "job") {
@@ -95,19 +90,17 @@ export async function createListing(formData: FormData): Promise<ListingActionRe
     const payMax = money(formData, "payMax");
     const shift = text(formData, "shift", 120);
 
-    if (!orgName) return { ok: false, message: "Please add the facility or business name." };
-    if (!JOB_ROLES.includes(jobRole)) return { ok: false, message: "Please choose a role." };
+    if (!orgName) return { error: "Please add the facility or business name." };
+    if (!JOB_ROLES.includes(jobRole)) return { error: "Please choose a role." };
     if (!EMPLOYMENT_TYPES.some((e) => e.value === employmentType)) {
-      return { ok: false, message: "Please choose full-time, part-time, or another schedule type." };
+      return { error: "Please choose full-time, part-time, or another schedule type." };
     }
     if (payMin === "bad" || payMax === "bad" || payMin === null) {
-      return { ok: false, message: "Please add the pay (a number, like 20 or 22.50). California requires pay in job posts." };
+      return { error: "Please add the pay (a number, like 20 or 22.50). California requires pay in job posts." };
     }
-    if (payMax !== null && payMax < payMin) {
-      return { ok: false, message: "The top of the pay range can't be lower than the bottom." };
-    }
+    if (payMax !== null && payMax < payMin) return { error: "The top of the pay range can't be lower than the bottom." };
     if (!PAY_UNITS.some((u) => u.value === payUnit)) {
-      return { ok: false, message: "Please choose per hour, per day, per month, or per year." };
+      return { error: "Please choose per hour, per day, per month, or per year." };
     }
 
     Object.assign(row, {
@@ -118,6 +111,12 @@ export async function createListing(formData: FormData): Promise<ListingActionRe
       pay_unit: payUnit,
       shift: shift || null,
     });
+  } else if (type === "service") {
+    const serviceCategory = text(formData, "serviceCategory", 80);
+    const serviceArea = text(formData, "serviceArea", 200);
+    if (!orgName) return { error: "Please add your business name." };
+    if (!SERVICE_CATEGORIES.includes(serviceCategory)) return { error: "Please choose the kind of service you offer." };
+    Object.assign(row, { service_category: serviceCategory, service_area: serviceArea || null });
   } else {
     const facilityType = text(formData, "facilityType", 80);
     const capacityRaw = text(formData, "capacity", 10);
@@ -126,15 +125,13 @@ export async function createListing(formData: FormData): Promise<ListingActionRe
     const confidential = formData.get("confidential") === "on";
     const realEstate = text(formData, "realEstateIncluded", 10);
 
-    if (!FACILITY_TYPES.includes(facilityType)) {
-      return { ok: false, message: "Please choose the type of facility or space." };
-    }
+    if (!FACILITY_TYPES.includes(facilityType)) return { error: "Please choose the type of facility or space." };
     if (capacity !== null && (!Number.isInteger(capacity) || capacity < 0 || capacity > 1000)) {
-      return { ok: false, message: "Please enter licensed capacity as a whole number, like 6." };
+      return { error: "Please enter licensed capacity as a whole number, like 6." };
     }
-    if (price === "bad") return { ok: false, message: "Please enter the price as a number, like 250000." };
+    if (price === "bad") return { error: "Please enter the price as a number, like 250000." };
     if (!confidential && !orgName && type === "sale") {
-      return { ok: false, message: "Please add the business name, or tick Keep this listing confidential." };
+      return { error: "Please add the business name, or tick Keep this listing confidential." };
     }
 
     Object.assign(row, {
@@ -145,25 +142,105 @@ export async function createListing(formData: FormData): Promise<ListingActionRe
       real_estate_included: type === "sale" ? (realEstate === "yes" ? true : realEstate === "no" ? false : null) : null,
       confidential,
       org_name: confidential ? null : orgName || null,
+      city: confidential ? null : city || null,
     });
   }
 
-  const base = slugify(`${title} ${city || county}`).slice(0, 70) || "listing";
-  const slug = `${base}-${crypto.randomUUID().slice(0, 6)}`;
-  row.slug = slug;
+  return { row };
+}
 
-  const { error } = await supabase.from("listings").insert(row);
-  if (error) {
-    return { ok: false, message: "Something went wrong saving your post. Please try again." };
+function newSlug(title: string, place: string) {
+  const base = slugify(`${title} ${place}`).slice(0, 70) || "listing";
+  return `${base}-${crypto.randomUUID().slice(0, 6)}`;
+}
+
+function expiryFor(type: string) {
+  return new Date(Date.now() + daysForType(type as ListingType) * 86_400_000).toISOString();
+}
+
+export async function createListing(formData: FormData): Promise<ListingActionResult> {
+  const supabase = await createClient();
+  if (!supabase) {
+    return { ok: false, message: "Not connected to a database yet — add Supabase keys to enable posting." };
   }
 
-  await sendAdminNotification(
-    `New ${type} post: ${title}`,
-    `${user.email} posted "${title}" (${type}, ${county} County).\n\nView it: /listings/${slug}\nRemove it if needed at /admin/listings`
-  );
+  // Bots fill in this hidden field; people never see it.
+  if (text(formData, "website", 200)) return { ok: true, message: "Check your email.", pending: true };
 
-  refreshListingPages(slug);
-  return { ok: true, message: "Your post is live.", slug };
+  const built = buildListingRow(formData);
+  if ("error" in built) return { ok: false, message: built.error };
+  const row = built.row;
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  // Signed in: publish right away.
+  if (user) {
+    const slug = newSlug(String(row.title), String(row.city ?? row.county));
+    const { error } = await supabase
+      .from("listings")
+      .insert({ ...row, user_id: user.id, slug, expires_at: expiryFor(String(row.type)) });
+    if (error) return { ok: false, message: "Something went wrong saving your post. Please try again." };
+
+    await sendAdminNotification(
+      `New ${row.type} post: ${row.title}`,
+      `${user.email} posted "${row.title}" (${row.type}, ${row.county} County).\n\nView it: https://incarelist.com/listings/${slug}\nBlock it if needed: https://incarelist.com/admin/listings`
+    );
+    refreshListingPages(slug);
+    return { ok: true, message: "Your post is live.", slug };
+  }
+
+  // Not signed in: hold the post and email a confirmation link. The link
+  // works in any browser or phone, and publishes the post under that email.
+  const email = text(formData, "email", 120).toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return { ok: false, message: "Please enter your email so we can confirm your post." };
+  }
+
+  const admin = createAdminClient();
+  if (!admin) return { ok: false, message: "Posting isn't fully connected yet. Please sign in to post." };
+
+  // A little protection against someone flooding an inbox with confirmations.
+  const hourAgo = new Date(Date.now() - 3_600_000).toISOString();
+  const { count } = await admin
+    .from("pending_posts")
+    .select("id", { count: "exact", head: true })
+    .eq("email", email)
+    .gt("created_at", hourAgo);
+  if ((count ?? 0) >= 5) {
+    return { ok: false, message: "Too many posts waiting for confirmation from this email. Please check your inbox." };
+  }
+
+  const token = crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, "");
+  const { error } = await admin.from("pending_posts").insert({ token, email, payload: row });
+  if (error) return { ok: false, message: "Something went wrong saving your post. Please try again." };
+
+  const sent = await sendPlainEmail({
+    to: email,
+    subject: `Confirm your InCareList post: ${row.title}`,
+    text: [
+      `Thanks for posting on InCareList!`,
+      "",
+      `Click this link to publish "${row.title}":`,
+      `https://incarelist.com/post/confirm?token=${token}`,
+      "",
+      "The link works for 48 hours. Replies to your post will come to this email address.",
+      "Didn't post anything? Just ignore this email and nothing will be published.",
+      "",
+      "— InCareList",
+    ].join("\n"),
+  });
+  if (!sent) {
+    await admin.from("pending_posts").delete().eq("token", token);
+    return { ok: false, message: "We couldn't send the confirmation email. Please sign in to post instead." };
+  }
+
+  return {
+    ok: true,
+    pending: true,
+    message: `Almost done! We sent a link to ${email}. Click it to publish your post. Check your spam folder if you don't see it.`,
+  };
 }
 
 async function ownerUpdate(id: string, changes: Record<string, unknown>) {
@@ -185,12 +262,15 @@ async function ownerUpdate(id: string, changes: Record<string, unknown>) {
   refreshListingPages(data?.slug);
 }
 
-// Free renewal: another 30 days from today, or from the current end date
-// if it hasn't passed yet (capped by the database at 60 days ahead).
-export async function renewListing(id: string, currentExpiresAt: string) {
+// Free renewal: another full term (30 days, or 90 for services) from today,
+// or from the current end date if it hasn't passed yet, capped at 90 days
+// ahead. Events can't be renewed: they end the day after they happen.
+export async function renewListing(id: string, currentExpiresAt: string, type: string = "job") {
+  if (type === "event") return;
+  const days = daysForType(type as ListingType);
   const start = Math.max(Date.now(), new Date(currentExpiresAt).getTime());
-  const cap = Date.now() + 60 * 86_400_000;
-  const expires = Math.min(start + POST_DAYS * 86_400_000, cap);
+  const cap = Date.now() + 90 * 86_400_000;
+  const expires = Math.min(start + days * 86_400_000, cap);
   await ownerUpdate(id, { status: "active", expires_at: new Date(expires).toISOString(), reminder_sent_at: null });
 }
 

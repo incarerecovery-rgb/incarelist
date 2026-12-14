@@ -20,6 +20,7 @@ export default function ListingBoard({
   secondFilter,
   emptyText,
   sideLinks = [],
+  formAction,
 }: {
   eyebrow: string;
   title: string;
@@ -31,6 +32,7 @@ export default function ListingBoard({
   secondFilter: { name: string; label: string; value?: string; options: { value: string; label: string }[] };
   emptyText: string;
   sideLinks?: { href: string; label: string }[];
+  formAction?: string;
 }) {
   return (
     <div className="container-page py-16">
@@ -56,7 +58,7 @@ export default function ListingBoard({
         </div>
       </div>
 
-      <form method="get" className="mb-8 grid gap-3 rounded-2xl bg-navy-50/60 p-3 ring-1 ring-navy-100 sm:grid-cols-[1fr_1fr_auto]">
+      <form method="get" action={formAction} className="mb-8 grid gap-3 rounded-2xl bg-navy-50/60 p-3 ring-1 ring-navy-100 sm:grid-cols-[1fr_1fr_auto]">
         <select name="county" defaultValue={county ?? ""} className={select} aria-label="County">
           <option value="">All counties</option>
           {CA_COUNTIES.map((c) => (

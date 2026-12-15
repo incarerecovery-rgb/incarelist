@@ -69,7 +69,7 @@ export default async function DashboardPage() {
             className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-ink p-6"
           >
             <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-500/20 text-orange-400">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-500/20 text-navy-400">
                 <Sparkles className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
@@ -87,7 +87,7 @@ export default async function DashboardPage() {
               href={plan.stripePaymentLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white"
+              className="inline-flex items-center gap-2 rounded-xl bg-navy-500 px-5 py-3 text-sm font-semibold text-white"
             >
               <Star className="h-4 w-4" aria-hidden="true" />
               Upgrade to Premium
@@ -103,7 +103,7 @@ export default async function DashboardPage() {
           </p>
           <Link
             href="/browse"
-            className="inline-flex rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white hover:bg-orange-600"
+            className="inline-flex rounded-xl bg-navy-500 px-5 py-3 text-sm font-semibold text-white hover:bg-navy-600"
           >
             Find your listing
           </Link>

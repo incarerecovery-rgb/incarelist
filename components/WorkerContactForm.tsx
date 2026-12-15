@@ -58,7 +58,7 @@ export default function WorkerContactForm({ slug, firstName }: { slug: string; f
       <button
         type="submit"
         disabled={isPending}
-        className="inline-flex w-full items-center justify-center rounded-xl bg-orange-500 px-4 py-3 text-sm font-semibold text-white hover:bg-orange-600 disabled:opacity-60"
+        className="inline-flex w-full items-center justify-center rounded-xl bg-navy-500 px-4 py-3 text-sm font-semibold text-white hover:bg-navy-600 disabled:opacity-60"
       >
         {isPending ? "Sending…" : `Message ${firstName}`}
       </button>

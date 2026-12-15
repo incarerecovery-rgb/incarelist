@@ -13,7 +13,7 @@ const columns = [
   {
     title: "For Businesses",
     links: [
-      { label: "Get Listed Free", href: "/claim" },
+      { label: "List Your Business Free", href: "/list-your-business" },
       { label: "Post a Job", href: "/post/job" },
       { label: "Offer Your Services", href: "/post/service" },
       { label: "Sell or Lease a Facility", href: "/post/sale" },

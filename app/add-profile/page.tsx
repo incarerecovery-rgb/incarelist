@@ -41,7 +41,7 @@ export default async function AddProfilePage() {
             </p>
             <Link
               href={`/sign-in?next=${encodeURIComponent("/add-profile")}`}
-              className="inline-flex w-full items-center justify-center rounded-xl bg-orange-500 px-4 py-3 text-sm font-semibold text-white hover:bg-orange-600"
+              className="inline-flex w-full items-center justify-center rounded-xl bg-navy-500 px-4 py-3 text-sm font-semibold text-white hover:bg-navy-600"
             >
               Sign in to continue
             </Link>

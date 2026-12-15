@@ -255,7 +255,7 @@ export default async function ProviderPage({
                     </p>
                     <Link
                       href={`/claim?provider=${provider.slug}`}
-                      className="flex items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-3 text-sm font-semibold text-white hover:bg-orange-600 transition-colors"
+                      className="flex items-center justify-center gap-2 rounded-xl bg-navy-500 px-4 py-3 text-sm font-semibold text-white hover:bg-navy-600 transition-colors"
                     >
                       <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                       Claim This Profile

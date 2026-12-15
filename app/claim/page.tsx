@@ -31,7 +31,7 @@ export default async function ClaimPage({
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               href="/browse"
-              className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white hover:bg-orange-600"
+              className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl bg-navy-500 px-5 py-3 text-sm font-semibold text-white hover:bg-navy-600"
             >
               Find my listing
             </Link>
@@ -85,7 +85,7 @@ export default async function ClaimPage({
             </p>
             <Link
               href={`/sign-in?next=${encodeURIComponent(`/claim?provider=${provider.slug}`)}`}
-              className="inline-flex w-full items-center justify-center rounded-xl bg-orange-500 px-4 py-3 text-sm font-semibold text-white hover:bg-orange-600"
+              className="inline-flex w-full items-center justify-center rounded-xl bg-navy-500 px-4 py-3 text-sm font-semibold text-white hover:bg-navy-600"
             >
               Sign in to continue
             </Link>

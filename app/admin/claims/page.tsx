@@ -72,7 +72,7 @@ export default async function AdminClaimsPage() {
                   <form action={approveClaim.bind(null, claim.id)}>
                     <button
                       type="submit"
-                      className="flex items-center gap-1.5 rounded-lg bg-orange-500 px-3 py-2 text-xs font-semibold text-white hover:bg-orange-600"
+                      className="flex items-center gap-1.5 rounded-lg bg-navy-500 px-3 py-2 text-xs font-semibold text-white hover:bg-navy-600"
                     >
                       <Check className="h-3.5 w-3.5" aria-hidden="true" />
                       Approve

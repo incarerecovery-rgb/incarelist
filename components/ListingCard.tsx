@@ -13,7 +13,7 @@ import {
 
 const typeMeta = {
   job: { icon: Briefcase, label: "Job", className: "bg-teal-50 text-teal-700" },
-  sale: { icon: Building2, label: "For sale", className: "bg-orange-50 text-orange-700" },
+  sale: { icon: Building2, label: "For sale", className: "bg-sky-50 text-sky-700" },
   lease: { icon: KeyRound, label: "For lease", className: "bg-navy-50 text-navy-700" },
   service: { icon: Wrench, label: "Service", className: "bg-purple-50 text-purple-700" },
   event: { icon: CalendarDays, label: "Event", className: "bg-green-50 text-green-700" },

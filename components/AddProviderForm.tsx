@@ -36,7 +36,7 @@ export default function AddProviderForm() {
           </p>
           <a
             href="/for-providers"
-            className="mt-3 inline-flex text-sm font-semibold text-orange-600 hover:text-orange-700"
+            className="mt-3 inline-flex text-sm font-semibold text-navy-600 hover:text-navy-700"
           >
             See Premium plans →
           </a>
@@ -138,7 +138,7 @@ export default function AddProviderForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="rounded-xl bg-orange-500 px-6 py-3 text-sm font-semibold text-white hover:bg-orange-600 transition-colors disabled:opacity-60"
+        className="rounded-xl bg-navy-500 px-6 py-3 text-sm font-semibold text-white hover:bg-navy-600 transition-colors disabled:opacity-60"
       >
         {isPending ? "Submitting…" : "Submit for review"}
       </button>

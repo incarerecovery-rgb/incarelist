@@ -30,7 +30,7 @@ export default function SearchBar() {
         value={state}
         onChange={(e) => setState(e.target.value)}
         aria-label="Select state"
-        className="rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink focus:outline-none focus:border-navy-400 sm:w-44"
+        className="rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink focus:outline-none focus:border-navy-400 sm:w-36"
       >
         <option value="">All states</option>
         {US_STATES.map((s) => (
@@ -54,7 +54,7 @@ export default function SearchBar() {
         value={category}
         onChange={(e) => setCategory(e.target.value)}
         aria-label="Select category"
-        className="rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink focus:outline-none focus:border-navy-400 sm:w-52"
+        className="rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink focus:outline-none focus:border-navy-400 sm:w-44"
       >
         <option value="">All categories</option>
         {CATEGORIES.map((c) => (
@@ -64,7 +64,7 @@ export default function SearchBar() {
 
       <button
         type="submit"
-        className="inline-flex items-center justify-center rounded-xl bg-orange-500 px-6 py-3 text-sm font-semibold text-white hover:bg-orange-600 transition-colors"
+        className="inline-flex items-center justify-center rounded-xl bg-navy-500 px-6 py-3 text-sm font-semibold text-white hover:bg-navy-600 transition-colors"
       >
         Search
       </button>

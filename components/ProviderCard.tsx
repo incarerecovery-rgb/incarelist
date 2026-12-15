@@ -19,7 +19,7 @@ export default function ProviderCard({ provider }: { provider: Provider }) {
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           />
           {provider.featured && (
-            <span className="absolute top-3 left-3 rounded-full bg-orange-500 px-3 py-1 text-xs font-semibold text-white">
+            <span className="absolute top-3 left-3 rounded-full bg-navy-500 px-3 py-1 text-xs font-semibold text-white">
               Featured
             </span>
           )}
@@ -32,7 +32,7 @@ export default function ProviderCard({ provider }: { provider: Provider }) {
             {provider.category}
           </span>
           {!provider.imageUrl && provider.featured && (
-            <span className="rounded-full bg-orange-500 px-2.5 py-1 text-xs font-semibold text-white">
+            <span className="rounded-full bg-navy-500 px-2.5 py-1 text-xs font-semibold text-white">
               Featured
             </span>
           )}

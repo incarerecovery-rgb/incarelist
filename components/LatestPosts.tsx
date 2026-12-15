@@ -13,7 +13,7 @@ export default function LatestPosts({ listings }: { listings: Listing[] }) {
           <p className="font-body text-sm font-semibold uppercase tracking-widest text-navy-600 mb-1">Just posted</p>
           <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink">Latest jobs, services, and listings</h2>
         </div>
-        <Link href="/post" className="hidden sm:inline text-sm font-semibold text-orange-600 hover:text-orange-700">
+        <Link href="/post" className="hidden sm:inline text-sm font-semibold text-navy-600 hover:text-navy-700">
           Post yours free →
         </Link>
       </div>

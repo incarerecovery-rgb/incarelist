@@ -45,7 +45,7 @@ export default function ListingBoard({
         <div className="flex shrink-0 flex-col gap-2 text-sm sm:items-end">
           <Link
             href={postHref}
-            className="inline-flex items-center gap-2 rounded-full bg-orange-500 px-5 py-3 font-semibold text-white hover:bg-orange-600"
+            className="inline-flex items-center gap-2 rounded-full bg-navy-500 px-5 py-3 font-semibold text-white hover:bg-navy-600"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             {postLabel}
@@ -79,7 +79,7 @@ export default function ListingBoard({
       {listings.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-line bg-mist p-10 text-center">
           <p className="text-ink/70">{emptyText}</p>
-          <Link href={postHref} className="mt-4 inline-flex text-sm font-semibold text-orange-600 hover:text-orange-700">
+          <Link href={postHref} className="mt-4 inline-flex text-sm font-semibold text-navy-600 hover:text-navy-700">
             {postLabel} — it's free →
           </Link>
         </div>

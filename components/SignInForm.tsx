@@ -80,7 +80,7 @@ export default function SignInForm() {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="w-full rounded-xl bg-orange-500 px-4 py-3 text-sm font-semibold text-white hover:bg-orange-600 transition-colors disabled:opacity-60"
+            className="w-full rounded-xl bg-navy-500 px-4 py-3 text-sm font-semibold text-white hover:bg-navy-600 transition-colors disabled:opacity-60"
           >
             {status === "sending" ? "Sending link…" : "Send magic link"}
           </button>

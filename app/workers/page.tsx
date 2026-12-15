@@ -53,7 +53,7 @@ export default async function WorkersPage({
           </p>
         </div>
         <div className="flex shrink-0 flex-col gap-2 text-sm sm:items-end">
-          <Link href="/post/job" className="inline-flex items-center rounded-full bg-orange-500 px-5 py-3 font-semibold text-white hover:bg-orange-600">
+          <Link href="/post/job" className="inline-flex items-center rounded-full bg-navy-500 px-5 py-3 font-semibold text-white hover:bg-navy-600">
             Post a job
           </Link>
           <Link href="/ready-to-work" className="font-semibold text-navy-600 hover:text-navy-700">
@@ -85,7 +85,7 @@ export default async function WorkersPage({
           <p className="text-ink/70">
             {county || role ? "Nobody matches that search yet. Try another county or role." : "No profiles yet."}
           </p>
-          <Link href="/ready-to-work" className="mt-4 inline-flex text-sm font-semibold text-orange-600 hover:text-orange-700">
+          <Link href="/ready-to-work" className="mt-4 inline-flex text-sm font-semibold text-navy-600 hover:text-navy-700">
             Looking for work? Create your free profile →
           </Link>
         </div>

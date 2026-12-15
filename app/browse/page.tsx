@@ -63,7 +63,7 @@ export default async function BrowsePage({
             />
             <button
               type="submit"
-              className="rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white hover:bg-orange-600"
+              className="rounded-xl bg-navy-500 px-5 py-3 text-sm font-semibold text-white hover:bg-navy-600"
             >
               Search
             </button>
@@ -105,7 +105,7 @@ export default async function BrowsePage({
             />
             <button
               type="submit"
-              className="rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white hover:bg-orange-600"
+              className="rounded-xl bg-navy-500 px-5 py-3 text-sm font-semibold text-white hover:bg-navy-600"
             >
               Search
             </button>
@@ -170,7 +170,7 @@ export default async function BrowsePage({
         />
         <button
           type="submit"
-          className="rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white hover:bg-orange-600"
+          className="rounded-xl bg-navy-500 px-5 py-3 text-sm font-semibold text-white hover:bg-navy-600"
         >
           Search
         </button>
@@ -187,7 +187,7 @@ export default async function BrowsePage({
           </p>
           <Link
             href="/add-profile"
-            className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white hover:bg-orange-600"
+            className="inline-flex items-center gap-2 rounded-xl bg-navy-500 px-5 py-3 text-sm font-semibold text-white hover:bg-navy-600"
           >
             <PlusCircle className="h-4 w-4" aria-hidden="true" />
             Create your free professional profile

@@ -28,8 +28,8 @@ export default function ForProvidersTeaser() {
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
-                href="/claim"
-                className="inline-flex items-center justify-center rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white hover:bg-orange-600 transition-colors"
+                href="/list-your-business"
+                className="inline-flex items-center justify-center rounded-xl bg-navy-500 px-5 py-3 text-sm font-semibold text-white hover:bg-navy-600 transition-colors"
               >
                 Get listed free
               </Link>

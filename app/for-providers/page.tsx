@@ -76,8 +76,8 @@ export default function ForProvidersPage() {
           <Globe className="h-4 w-4 text-teal-600" aria-hidden="true" />
           Add your website
         </div>
-        <div className="flex items-center gap-2 rounded-full bg-orange-50 border border-orange-200 px-4 py-2 text-sm font-medium text-orange-800">
-          <TrendingUp className="h-4 w-4 text-orange-600" aria-hidden="true" />
+        <div className="flex items-center gap-2 rounded-full bg-navy-50 border border-navy-200 px-4 py-2 text-sm font-medium text-navy-800">
+          <TrendingUp className="h-4 w-4 text-navy-600" aria-hidden="true" />
           Get boosted in Google
         </div>
         <div className="flex items-center gap-2 rounded-full bg-navy-50 border border-navy-200 px-4 py-2 text-sm font-medium text-navy-800">
@@ -118,9 +118,9 @@ export default function ForProvidersPage() {
       <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-2">
         {/* Individual practitioners */}
         <div className="relative overflow-hidden flex flex-col justify-between gap-6 rounded-2xl border border-navy-200 bg-gradient-to-br from-navy-900 via-navy-800 to-navy-900 p-8">
-          <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-orange-400 to-orange-500" />
+          <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-navy-400 to-navy-500" />
           <div>
-            <p className="font-body text-sm font-semibold uppercase tracking-widest text-orange-300 mb-2">
+            <p className="font-body text-sm font-semibold uppercase tracking-widest text-navy-300 mb-2">
               Individual Providers
             </p>
             <p className="text-sm text-white/50 mb-3">{INDIVIDUAL_PLAN.appliesTo}</p>
@@ -142,7 +142,7 @@ export default function ForProvidersPage() {
               href={INDIVIDUAL_PLAN.stripePaymentLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white hover:bg-orange-600 transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-navy-500 px-5 py-3 text-sm font-semibold text-white hover:bg-navy-600 transition-colors"
             >
               <Star className="h-4 w-4" aria-hidden="true" />
               Get Premium — ${INDIVIDUAL_PLAN.priceAnnual}/year
@@ -176,7 +176,7 @@ export default function ForProvidersPage() {
               href={FACILITY_PLAN.stripePaymentLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white hover:bg-orange-600 transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-navy-500 px-5 py-3 text-sm font-semibold text-white hover:bg-navy-600 transition-colors"
             >
               <Star className="h-4 w-4" aria-hidden="true" />
               Get Premium — ${FACILITY_PLAN.priceAnnual}/year

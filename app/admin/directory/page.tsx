@@ -97,7 +97,7 @@ export default async function AdminDirectoryPage({
                     </span>
                   )}
                   {p.locked_fields?.length > 0 && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-orange-100 px-3 py-1 text-orange-800">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-navy-100 px-3 py-1 text-navy-800">
                       <Lock className="h-3 w-3" aria-hidden="true" /> {p.locked_fields.length} locked
                     </span>
                   )}

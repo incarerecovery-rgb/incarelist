@@ -10,7 +10,7 @@ export default function FeaturedProviders({ providers }: { providers: Provider[]
       <div className="container-page">
         <div className="flex items-end justify-between mb-8">
           <div>
-            <p className="font-body text-sm font-semibold uppercase tracking-widest text-orange-600 mb-2">
+            <p className="font-body text-sm font-semibold uppercase tracking-widest text-navy-600 mb-2">
               Featured
             </p>
             <h2 className="font-display text-3xl font-semibold text-ink">

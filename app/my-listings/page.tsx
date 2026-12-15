@@ -13,7 +13,7 @@ function statusOf(l: Listing) {
   if (l.status === "blocked") return { label: "Removed by InCareList", className: "bg-red-100 text-red-700" };
   if (l.status === "removed") return { label: "Taken down", className: "bg-mist text-ink/60" };
   const left = daysLeft(l.expiresAt);
-  if (left === 0) return { label: "Expired", className: "bg-orange-100 text-orange-800" };
+  if (left === 0) return { label: "Expired", className: "bg-navy-100 text-navy-800" };
   return { label: `Live · ${left} ${left === 1 ? "day" : "days"} left`, className: "bg-green-100 text-green-700" };
 }
 
@@ -55,7 +55,7 @@ export default async function MyListingsPage() {
           <Link href="/ready-to-work" className="inline-flex items-center rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink hover:border-navy-300">
             Ready to Work profile
           </Link>
-          <Link href="/post" className="inline-flex items-center rounded-full bg-orange-500 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-600">
+          <Link href="/post" className="inline-flex items-center rounded-full bg-navy-500 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-600">
             + New post
           </Link>
         </div>
@@ -64,7 +64,7 @@ export default async function MyListingsPage() {
       {listings.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-line bg-mist p-10 text-center">
           <p className="text-ink/70">You haven't posted anything yet.</p>
-          <Link href="/post" className="mt-4 inline-flex text-sm font-semibold text-orange-600 hover:text-orange-700">
+          <Link href="/post" className="mt-4 inline-flex text-sm font-semibold text-navy-600 hover:text-navy-700">
             Post a job or list a facility, free →
           </Link>
         </div>

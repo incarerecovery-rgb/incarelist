@@ -61,7 +61,7 @@ export default async function PostPage({ searchParams }: { searchParams: Promise
           you can renew anytime.
         </p>
         {confirmMessage && (
-          <p className="mb-6 rounded-xl border border-orange-200 bg-orange-50 px-4 py-3 text-sm text-orange-900">
+          <p className="mb-6 rounded-xl border border-navy-200 bg-navy-50 px-4 py-3 text-sm text-navy-900">
             {confirmMessage}
           </p>
         )}
@@ -73,12 +73,12 @@ export default async function PostPage({ searchParams }: { searchParams: Promise
               href={href}
               className="group flex flex-col gap-3 rounded-2xl border border-line bg-white p-6 transition-all hover:shadow-lg hover:border-navy-300"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-50 text-navy-600">
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
               <span className="font-display text-lg font-semibold text-ink group-hover:text-navy-600">{title}</span>
               <span className="text-sm text-ink/60">{body}</span>
-              <span className="mt-auto text-sm font-semibold text-orange-600">Free →</span>
+              <span className="mt-auto text-sm font-semibold text-navy-600">Free →</span>
             </Link>
           ))}
         </div>

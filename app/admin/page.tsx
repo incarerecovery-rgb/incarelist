@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { isAdminEmail } from "@/lib/supabase/admin";
-import { ShieldCheck, PlusCircle, Star, Briefcase, PencilLine, UserRound } from "lucide-react";
+import { ShieldCheck, PlusCircle, Star, Briefcase, PencilLine, UserRound, Mail } from "lucide-react";
 
 export const metadata = { title: "Admin" };
 
@@ -42,6 +42,12 @@ const SECTIONS = [
     description: "See caregiver and staff profiles. Block fake or inappropriate ones.",
     href: "/admin/workers",
     icon: UserRound,
+  },
+  {
+    title: "Email test",
+    description: "Check that the site can send confirmation links, applications, and reminders.",
+    href: "/admin/email-test",
+    icon: Mail,
   },
 ];
 
